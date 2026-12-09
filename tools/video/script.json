@@ -1,0 +1,935 @@
+{
+  "title": "Besok Ulangan, Aku Belum Belajar!",
+  "voices": {
+    "atik": {
+      "voice": "id-ID-GadisNeural",
+      "rate": "+10%",
+      "pitch": "+0Hz"
+    },
+    "russel": {
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+10%",
+      "pitch": "+0Hz"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "story",
+      "set": "yard",
+      "title": [
+        "BESOK ULANGAN,",
+        "AKU BELUM BELAJAR!"
+      ],
+      "beats": [
+        {
+          "who": "russel",
+          "say": "Atik! Tolongin aku! Besok ulangan segiempat, dan aku nggak ngerti apa-apa!",
+          "hint": "panik, ngos-ngosan habis lari",
+          "shot": "wide",
+          "act": {
+            "russel": "run"
+          }
+        },
+        {
+          "who": "atik",
+          "say": "Ya ampun, Russel... Oke, aku ajarin. Tapi ada syaratnya.",
+          "hint": "gemas, lalu senyum licik",
+          "shot": "atik",
+          "act": {
+            "atik": "facepalm"
+          }
+        },
+        {
+          "who": "russel",
+          "say": "Syarat? Apaan?",
+          "hint": "curiga",
+          "shot": "russel",
+          "act": {
+            "russel": "shock"
+          }
+        },
+        {
+          "who": "atik",
+          "say": "Setiap kamu salah jawab, traktir aku satu cilok.",
+          "hint": "santai, menantang",
+          "shot": "two",
+          "act": {
+            "atik": "point"
+          }
+        },
+        {
+          "who": "russel",
+          "say": "Siap! Gampang. Aku nggak bakal salah!",
+          "hint": "sok yakin",
+          "shot": "russel",
+          "act": {
+            "russel": "jump"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rectangle",
+      "type": "class",
+      "shape": "rectangle",
+      "label": "Persegi Panjang",
+      "beats": [
+        {
+          "who": "atik",
+          "say": "Oke. Kita mulai, ya. Apa sih persegi panjang itu? Gampangnya, kayak pintu kelas kita.",
+          "hint": "seperti guru, tenang",
+          "shot": "wide",
+          "act": {
+            "atik": "point"
+          },
+          "fig": {
+            "shape": "rectangle",
+            "quad": "rect",
+            "layers": []
+          },
+          "note": "Contoh: pintu 🚪"
+        },
+        {
+          "who": "atik",
+          "say": "Coba lihat sisi atas sama sisi bawah. Panjangnya sama, ya? Delapan.",
+          "hint": "pelan, menunjuk",
+          "shot": "board",
+          "fig": {
+            "shape": "rectangle",
+            "quad": "rect",
+            "highlight": [
+              "AB",
+              "CD"
+            ],
+            "annotations": [
+              {
+                "at": "AB",
+                "text": "8"
+              },
+              {
+                "at": "CD",
+                "text": "8"
+              }
+            ]
+          },
+          "note": "Atas = bawah"
+        },
+        {
+          "who": "atik",
+          "say": "Sisi kiri dan sisi kanan juga sama, empat.",
+          "hint": "pelan",
+          "shot": "board",
+          "fig": {
+            "shape": "rectangle",
+            "quad": "rect",
+            "highlight": [
+              "BC",
+              "DA"
+            ],
+            "annotations": [
+              {
+                "at": "AB",
+                "text": "8"
+              },
+              {
+                "at": "CD",
+                "text": "8"
+              },
+              {
+                "at": "BC",
+                "text": "4"
+              },
+              {
+                "at": "DA",
+                "text": "4"
+              }
+            ]
+          },
+          "note": "Kiri = kanan"
+        },
+        {
+          "who": "atik",
+          "say": "Keempat pojoknya siku-siku. Kotak kecil di pojok itu artinya sembilan puluh derajat.",
+          "hint": "menjelaskan",
+          "shot": "board",
+          "fig": {
+            "shape": "rectangle",
+            "quad": "rect",
+            "layers": [
+              "angles"
+            ]
+          },
+          "note": "4 pojok siku-siku (90°)"
+        },
+        {
+          "who": "atik",
+          "say": "Nah, luas itu apa? Luas itu banyaknya kotak kecil di dalamnya. Yuk, coba hitung.",
+          "hint": "mengajak",
+          "shot": "board",
+          "fig": {
+            "shape": "rectangle",
+            "quad": "rect",
+            "grid": {
+              "cols": 8,
+              "rows": 4
+            },
+            "annotations": [
+              {
+                "at": "AB",
+                "text": "8"
+              },
+              {
+                "at": "BC",
+                "text": "4"
+              }
+            ]
+          },
+          "note": "Luas = banyak kotak di dalam"
+        },
+        {
+          "who": "russel",
+          "say": "Delapan ke samping, empat ke atas. Delapan kali empat, tiga puluh dua!",
+          "hint": "semangat",
+          "shot": "russel",
+          "formula": "L = p × l = 8 × 4 = 32",
+          "fig": {
+            "shape": "rectangle",
+            "quad": "rect",
+            "grid": {
+              "cols": 8,
+              "rows": 4
+            },
+            "annotations": [
+              {
+                "at": "AB",
+                "text": "8"
+              },
+              {
+                "at": "BC",
+                "text": "4"
+              }
+            ]
+          },
+          "verdict": "right"
+        }
+      ],
+      "definition": "segiempat yang keempat pojoknya siku-siku"
+    },
+    {
+      "id": "square",
+      "type": "class",
+      "shape": "square",
+      "label": "Persegi",
+      "beats": [
+        {
+          "who": "russel",
+          "say": "Nah, kalau persegi, jelas bukan persegi panjang dong. Namanya aja beda!",
+          "hint": "yakin banget (padahal salah)",
+          "shot": "russel",
+          "act": {
+            "russel": "talk"
+          },
+          "fig": {
+            "shape": "rectangle",
+            "quad": "rect",
+            "layers": [
+              "angles"
+            ]
+          },
+          "verdict": "wrong"
+        },
+        {
+          "who": "atik",
+          "say": "Salah satu! Lihat. Persegi panjang ini aku pendekin, sampai keempat sisinya sama panjang.",
+          "hint": "senang dapat cilok, lalu menjelaskan",
+          "shot": "board",
+          "fig": {
+            "shape": "square",
+            "quad": "square",
+            "layers": [
+              "angles"
+            ],
+            "morph": true
+          },
+          "note": "Pendekkan sampai 4 sisi sama"
+        },
+        {
+          "who": "atik",
+          "say": "Pojoknya masih siku-siku semua. Jadi, persegi itu persegi panjang yang spesial.",
+          "hint": "sabar",
+          "shot": "board",
+          "fig": {
+            "shape": "square",
+            "quad": "square",
+            "layers": [
+              "sides",
+              "angles"
+            ]
+          },
+          "note": "Persegi = persegi panjang spesial ⭐"
+        },
+        {
+          "who": "russel",
+          "say": "Berarti luasnya sisi kali sisi. Empat kali empat, enam belas!",
+          "hint": "baru paham",
+          "shot": "board",
+          "formula": "L = s × s = 4 × 4 = 16",
+          "fig": {
+            "shape": "square",
+            "quad": "square",
+            "grid": {
+              "cols": 4,
+              "rows": 4
+            },
+            "annotations": [
+              {
+                "at": "AB",
+                "text": "4"
+              },
+              {
+                "at": "BC",
+                "text": "4"
+              }
+            ]
+          },
+          "verdict": "right"
+        }
+      ],
+      "definition": "persegi panjang yang semua sisinya sama panjang"
+    },
+    {
+      "id": "parallelogram",
+      "type": "class",
+      "shape": "parallelogram",
+      "label": "Jajargenjang",
+      "beats": [
+        {
+          "who": "atik",
+          "say": "Sekarang, persegi panjang tadi aku dorong ke samping.",
+          "hint": "iseng",
+          "shot": "two",
+          "act": {
+            "atik": "point"
+          },
+          "fig": {
+            "shape": "rectangle",
+            "quad": "rect",
+            "layers": [
+              "angles"
+            ]
+          }
+        },
+        {
+          "who": "russel",
+          "say": "Eh, jadi miring! Pojok siku-sikunya hilang!",
+          "hint": "kaget",
+          "shot": "board",
+          "fig": {
+            "shape": "parallelogram",
+            "quad": "para",
+            "layers": [
+              "angles"
+            ],
+            "morph": true
+          },
+          "note": "Didorong miring → siku-siku hilang"
+        },
+        {
+          "who": "atik",
+          "say": "Nah, inilah jajargenjang. Sisi atas dan bawahnya masih sejajar, dan masih sama panjang.",
+          "hint": "menjelaskan",
+          "shot": "board",
+          "fig": {
+            "shape": "parallelogram",
+            "quad": "para",
+            "layers": [
+              "sides"
+            ]
+          },
+          "note": "Atas ∥ bawah, kiri ∥ kanan"
+        },
+        {
+          "who": "russel",
+          "say": "Luasnya gampang. Alas kali sisi miring!",
+          "hint": "sok tahu",
+          "shot": "russel",
+          "act": {
+            "russel": "talk"
+          },
+          "fig": {
+            "shape": "parallelogram",
+            "quad": "para",
+            "highlight": [
+              "AB",
+              "DA"
+            ],
+            "annotations": [
+              {
+                "at": "AB",
+                "text": "alas"
+              },
+              {
+                "at": "DA",
+                "text": "miring"
+              }
+            ]
+          },
+          "verdict": "wrong"
+        },
+        {
+          "who": "atik",
+          "say": "Salah dua! Yang dipakai itu tinggi. Tinggi itu kayak tinggi badan: diukur lurus ke atas, bukan miring.",
+          "hint": "ketawa kecil, lalu menjelaskan",
+          "shot": "board",
+          "fig": {
+            "shape": "parallelogram",
+            "quad": "para",
+            "highlight": [
+              "AB",
+              "height"
+            ],
+            "annotations": [
+              {
+                "at": "AB",
+                "text": "alas"
+              },
+              {
+                "at": "height",
+                "text": "tinggi"
+              }
+            ]
+          },
+          "note": "Tinggi = lurus ke atas, BUKAN miring"
+        },
+        {
+          "who": "atik",
+          "say": "Kenapa bisa begitu? Coba lihat. Ujung yang miring ini kita potong, terus kita geser. Jadinya... persegi panjang lagi!",
+          "hint": "penuh rahasia",
+          "shot": "board",
+          "fig": {
+            "shape": "rectangle",
+            "quad": "rect",
+            "highlight": [
+              "AB",
+              "height"
+            ],
+            "annotations": [
+              {
+                "at": "AB",
+                "text": "8"
+              },
+              {
+                "at": "height",
+                "text": "4"
+              }
+            ],
+            "morph": true
+          },
+          "note": "Potong & geser → persegi panjang"
+        },
+        {
+          "who": "atik",
+          "say": "Alasnya tetap delapan, tingginya tetap empat. Jadi luas jajargenjang sama dengan alas kali tinggi.",
+          "hint": "tegas",
+          "shot": "board",
+          "formula": "L = a × t = 8 × 4 = 32",
+          "fig": {
+            "shape": "parallelogram",
+            "quad": "para",
+            "highlight": [
+              "AB",
+              "height"
+            ],
+            "annotations": [
+              {
+                "at": "AB",
+                "text": "8"
+              },
+              {
+                "at": "height",
+                "text": "4"
+              }
+            ],
+            "morph": true
+          },
+          "note": "Luasnya tetap sama: 32"
+        },
+        {
+          "who": "atik",
+          "say": "Sekarang kamu. Alasnya enam, tingginya lima. Berapa luasnya?",
+          "hint": "menantang",
+          "shot": "board",
+          "fig": {
+            "shape": "parallelogram",
+            "quad": "para",
+            "highlight": [
+              "AB",
+              "height"
+            ],
+            "annotations": [
+              {
+                "at": "AB",
+                "text": "6 cm"
+              },
+              {
+                "at": "height",
+                "text": "5 cm"
+              }
+            ]
+          },
+          "quiz": {
+            "q": "L = ?",
+            "seconds": 3
+          }
+        },
+        {
+          "who": "russel",
+          "say": "Enam kali lima... tiga puluh!",
+          "hint": "mikir, lalu semangat",
+          "shot": "russel",
+          "formula": "L = 6 × 5 = 30 cm²",
+          "fig": {
+            "shape": "parallelogram",
+            "quad": "para",
+            "highlight": [
+              "area"
+            ],
+            "annotations": [
+              {
+                "at": "AB",
+                "text": "6 cm"
+              },
+              {
+                "at": "height",
+                "text": "5 cm"
+              }
+            ]
+          },
+          "verdict": "right"
+        }
+      ],
+      "definition": "persegi panjang yang \"didorong\" miring"
+    },
+    {
+      "id": "rhombus",
+      "type": "class",
+      "shape": "rhombus",
+      "label": "Belah Ketupat",
+      "beats": [
+        {
+          "who": "atik",
+          "say": "Kalau keempat sisi jajargenjang dibikin sama panjang, jadilah belah ketupat. Kayak ketupat lebaran!",
+          "hint": "ceria",
+          "shot": "board",
+          "fig": {
+            "shape": "rhombus",
+            "quad": "rhombus",
+            "layers": [
+              "sides"
+            ],
+            "morph": true,
+            "from": "para"
+          },
+          "note": "4 sisi sama panjang"
+        },
+        {
+          "who": "atik",
+          "say": "Aku putar sedikit. Lihat dua garis silang ini. Namanya diagonal.",
+          "hint": "menunjuk",
+          "shot": "board",
+          "fig": {
+            "shape": "rhombus",
+            "quad": "rhombusUp",
+            "layers": [
+              "diagonals"
+            ],
+            "morph": true
+          },
+          "note": "Garis silang = diagonal"
+        },
+        {
+          "who": "russel",
+          "say": "Diagonalnya saling tegak lurus! Kayak tanda tambah.",
+          "hint": "senang menemukan",
+          "shot": "board",
+          "fig": {
+            "shape": "rhombus",
+            "quad": "rhombusUp",
+            "layers": [
+              "diagonals"
+            ]
+          },
+          "verdict": "right",
+          "note": "Diagonal tegak lurus ✚"
+        },
+        {
+          "who": "atik",
+          "say": "Sekarang aku bungkus pakai kotak. Belah ketupatnya cuma setengah dari kotak itu.",
+          "hint": "pelan, jelas",
+          "shot": "board",
+          "fig": {
+            "shape": "rhombus",
+            "quad": "rhombusUp",
+            "box": true,
+            "annotations": [
+              {
+                "at": "AC",
+                "text": "8"
+              },
+              {
+                "at": "BD",
+                "text": "6"
+              }
+            ]
+          },
+          "note": "Belah ketupat = ½ kotak pembungkus"
+        },
+        {
+          "who": "atik",
+          "say": "Kotaknya delapan kali enam, empat puluh delapan. Setengahnya, dua puluh empat. Jadi luasnya setengah kali diagonal satu kali diagonal dua.",
+          "hint": "menjelaskan",
+          "shot": "board",
+          "formula": "L = ½ × d₁ × d₂ = ½ × 8 × 6 = 24",
+          "fig": {
+            "shape": "rhombus",
+            "quad": "rhombusUp",
+            "box": true,
+            "annotations": [
+              {
+                "at": "AC",
+                "text": "8"
+              },
+              {
+                "at": "BD",
+                "text": "6"
+              }
+            ]
+          }
+        }
+      ],
+      "definition": "jajargenjang yang semua sisinya sama panjang"
+    },
+    {
+      "id": "kite",
+      "type": "class",
+      "shape": "kite",
+      "label": "Layang-layang",
+      "beats": [
+        {
+          "who": "russel",
+          "say": "Kalau layang-layang, itu belah ketupat penyok, kan?",
+          "hint": "becanda, yakin",
+          "shot": "russel",
+          "act": {
+            "russel": "talk"
+          },
+          "fig": {
+            "shape": "rhombus",
+            "quad": "rhombusUp",
+            "layers": [
+              "sides"
+            ]
+          },
+          "verdict": "wrong"
+        },
+        {
+          "who": "atik",
+          "say": "Salah tiga! Layang-layang itu kayak layangan. Dua sisi atas sama panjang, dua sisi bawah juga sama panjang.",
+          "hint": "puas, lalu menjelaskan",
+          "shot": "board",
+          "fig": {
+            "shape": "kite",
+            "quad": "kite",
+            "layers": [
+              "sides"
+            ],
+            "morph": true
+          },
+          "note": "2 sisi atas sama, 2 sisi bawah sama"
+        },
+        {
+          "who": "atik",
+          "say": "Diagonalnya juga tegak lurus. Dan kalau dibungkus kotak, layang-layang juga cuma setengahnya.",
+          "hint": "menjelaskan",
+          "shot": "board",
+          "fig": {
+            "shape": "kite",
+            "quad": "kite",
+            "layers": [
+              "diagonals"
+            ],
+            "box": true,
+            "annotations": [
+              {
+                "at": "AC",
+                "text": "7"
+              },
+              {
+                "at": "BD",
+                "text": "6"
+              }
+            ]
+          },
+          "note": "Layang-layang = ½ kotak pembungkus"
+        },
+        {
+          "who": "russel",
+          "say": "Berarti rumusnya sama! Setengah kali tujuh kali enam, dua puluh satu.",
+          "hint": "bangga",
+          "shot": "russel",
+          "formula": "L = ½ × d₁ × d₂ = ½ × 7 × 6 = 21",
+          "fig": {
+            "shape": "kite",
+            "quad": "kite",
+            "layers": [
+              "diagonals"
+            ],
+            "box": true,
+            "annotations": [
+              {
+                "at": "AC",
+                "text": "7"
+              },
+              {
+                "at": "BD",
+                "text": "6"
+              }
+            ]
+          },
+          "verdict": "right"
+        }
+      ],
+      "definition": "2 pasang sisi berdekatan sama panjang"
+    },
+    {
+      "id": "trapezoid",
+      "type": "class",
+      "shape": "trapezoid",
+      "label": "Trapesium",
+      "beats": [
+        {
+          "who": "russel",
+          "say": "Terakhir, trapesium. Mirip ember kalau dilihat dari samping!",
+          "hint": "semangat",
+          "shot": "two",
+          "act": {
+            "russel": "talk"
+          },
+          "fig": {
+            "shape": "trapezoid-isosceles",
+            "quad": "trap",
+            "layers": []
+          },
+          "note": "Contoh: ember dari samping 🪣"
+        },
+        {
+          "who": "atik",
+          "say": "Betul. Trapesium cuma punya sepasang sisi yang sejajar: atas dan bawah.",
+          "hint": "menjelaskan",
+          "shot": "board",
+          "fig": {
+            "shape": "trapezoid-isosceles",
+            "quad": "trap",
+            "layers": [
+              "sides"
+            ],
+            "highlight": [
+              "AB",
+              "CD"
+            ]
+          },
+          "note": "Cuma 1 pasang sisi sejajar"
+        },
+        {
+          "who": "russel",
+          "say": "Berarti jajargenjang juga trapesium dong?",
+          "hint": "polos",
+          "shot": "russel",
+          "act": {
+            "russel": "talk"
+          },
+          "fig": {
+            "shape": "parallelogram",
+            "quad": "para",
+            "layers": [
+              "sides"
+            ],
+            "morph": true
+          },
+          "verdict": "wrong"
+        },
+        {
+          "who": "atik",
+          "say": "Salah empat! Jajargenjang punya dua pasang sisi sejajar. Trapesium cuma satu pasang.",
+          "hint": "ketawa",
+          "shot": "board",
+          "fig": {
+            "shape": "trapezoid-isosceles",
+            "quad": "trap",
+            "layers": [
+              "sides"
+            ],
+            "morph": true
+          },
+          "note": "Jajargenjang 2 pasang, trapesium 1 pasang"
+        },
+        {
+          "who": "atik",
+          "say": "Terus, gimana cara hitung luasnya? Pertama, atas tambah bawah dulu. Lima tambah sembilan, empat belas.",
+          "hint": "pelan, langkah demi langkah",
+          "shot": "board",
+          "fig": {
+            "shape": "trapezoid-isosceles",
+            "quad": "trap",
+            "highlight": [
+              "AB",
+              "CD"
+            ],
+            "annotations": [
+              {
+                "at": "CD",
+                "text": "5"
+              },
+              {
+                "at": "AB",
+                "text": "9"
+              },
+              {
+                "at": "height",
+                "text": "4"
+              }
+            ]
+          },
+          "note": "Langkah 1: atas + bawah = 14"
+        },
+        {
+          "who": "atik",
+          "say": "Lalu kali tinggi. Empat belas kali empat, lima puluh enam. Terakhir, bagi dua. Dua puluh delapan.",
+          "hint": "pelan, langkah demi langkah",
+          "shot": "board",
+          "formula": "L = ½ × (a + b) × t = ½ × 14 × 4 = 28",
+          "fig": {
+            "shape": "trapezoid-isosceles",
+            "quad": "trap",
+            "highlight": [
+              "height"
+            ],
+            "annotations": [
+              {
+                "at": "CD",
+                "text": "5"
+              },
+              {
+                "at": "AB",
+                "text": "9"
+              },
+              {
+                "at": "height",
+                "text": "4"
+              }
+            ]
+          },
+          "note": "Langkah 2: kali tinggi, lalu bagi 2"
+        }
+      ],
+      "definition": "cuma punya 1 pasang sisi sejajar"
+    },
+    {
+      "id": "family",
+      "type": "family",
+      "beats": [
+        {
+          "who": "atik",
+          "say": "Nah, kalau digambar, keluarga segiempat kelihatan kayak gini.",
+          "hint": "menjelaskan",
+          "shot": "board",
+          "reveal": 2
+        },
+        {
+          "who": "russel",
+          "say": "Persegi itu persegi panjang, sekaligus belah ketupat. Keren!",
+          "hint": "kagum",
+          "shot": "board",
+          "reveal": 3
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "type": "test",
+      "beats": [
+        {
+          "who": "atik",
+          "say": "Tes terakhir. Semua sisinya sama panjang, tapi pojoknya nggak siku-siku. Bangun apa?",
+          "hint": "serius, menantang",
+          "shot": "board",
+          "quiz": {
+            "q": "Semua sisi sama panjang, pojok TIDAK siku-siku. Bangun apa?",
+            "seconds": 3
+          }
+        },
+        {
+          "who": "russel",
+          "say": "Belah ketupat!",
+          "hint": "yakin",
+          "shot": "russel",
+          "verdict": "right",
+          "answer": "Belah ketupat"
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "type": "story",
+      "set": "yard",
+      "card": "KEESOKAN HARINYA...",
+      "beats": [
+        {
+          "who": "russel",
+          "say": "Atik! Ulanganku dapat seratus!",
+          "hint": "girang banget",
+          "shot": "wide",
+          "act": {
+            "russel": "cheer"
+          },
+          "paper": true
+        },
+        {
+          "who": "atik",
+          "say": "Mantap! Tapi jangan lupa... utang cilokmu empat.",
+          "hint": "senyum licik",
+          "shot": "atik",
+          "act": {
+            "atik": "talk"
+          }
+        },
+        {
+          "who": "russel",
+          "say": "Hah? Empat?!",
+          "hint": "kaget",
+          "shot": "russel",
+          "act": {
+            "russel": "shock"
+          }
+        },
+        {
+          "who": "russel",
+          "say": "Ya udah deh... Teman-teman, belajar juga ya di aplikasi SegiempatKu. Dadah!",
+          "hint": "pasrah, lalu ceria",
+          "shot": "two",
+          "act": {
+            "russel": "wave",
+            "atik": "wave"
+          },
+          "faceCamera": true
+        }
+      ]
+    }
+  ],
+  "elevenlabs": {
+    "atik": "WAotVoK2Yv2ufjocfYYs",
+    "russel": "wMKUNhmaI6q0edIyjs4l"
+  },
+  "elevenlabs_model": "eleven_v3"
+}

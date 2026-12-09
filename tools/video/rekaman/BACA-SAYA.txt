@@ -1,0 +1,1 @@
+Taruh file rekaman suara di sini: 01.m4a, 02.m4a, dst. (lihat "Naskah Rekaman Suara.txt" di folder proyek)
