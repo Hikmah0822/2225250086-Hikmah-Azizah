@@ -4,10 +4,11 @@ import { type Quad, type Vec, add, centroid, cross, dot, len, perp, scale, sub, 
 export const pt = (p: Vec) => `${p.x.toFixed(3)} ${p.y.toFixed(3)}`;
 
 /** n short ticks across the middle of segment ab (equal-length mark). */
-export function tickPath(a: Vec, b: Vec, n: number, size = 0.32, gap = 0.16): string {
+export function tickPath(a: Vec, b: Vec, n: number, size = 0.32, gap = 0.16, shift = 0): string {
   const d = unit(sub(b, a));
   const nrm = perp(d);
-  const mid = scale(add(a, b), 0.5);
+  // `shift` moves the ticks along the side, e.g. away from a parallel arrow in the middle.
+  const mid = add(scale(add(a, b), 0.5), scale(d, shift));
   let path = '';
   for (let k = 0; k < n; k++) {
     const c = add(mid, scale(d, (k - (n - 1) / 2) * gap));

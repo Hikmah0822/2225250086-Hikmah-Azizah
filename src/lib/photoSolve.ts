@@ -5,6 +5,7 @@
  * every step is open (CLAUDE.md rule 11: the student has opened the worked solution).
  */
 import { COGNITIVE_LOAD_RULES, RMT_STAGES, type RmtStageId } from './tutorPedagogy';
+import { tutorFacts } from './tutorFacts';
 import type { Annotation, HighlightKey, LabShapeId } from '../types';
 import type { FigureSize, SizeKey } from './shapes/fromSize';
 
@@ -93,6 +94,8 @@ export function buildPhotoPrompt(): string {
     '- Jika soal menyebut nama orang, tulis ulang soalnya tanpa nama asli siswa; abaikan nama, kelas, atau data pribadi lain di foto.',
     `- Setiap langkah diberi tahap RMT: ${stages}. Urutkan dari tahap awal ke akhir; tahap "bukti" untuk memeriksa kewajaran.`,
     `- Paling banyak ${PHOTO_LIMITS.steps} langkah.`,
+    '',
+    ...tutorFacts({ formulas: false }),
     '',
     'GAMBAR ILUSTRASI SOAL (aplikasi yang menggambar; gambar harus menjelaskan situasi soal, bukan sekadar bentuk):',
     `- "figure.shape" salah satu dari: ${PHOTO_SHAPES.map((x) => `"${x.id}" (${x.name})`).join(', ')}. Jika soal tidak memakai bangun segiempat tertentu, isi "figure": null.`,

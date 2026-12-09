@@ -31,6 +31,8 @@ export interface ShapeFigureProps {
   selectedAngle?: number | null;
   onSelectAngle?: (i: number | null) => void;
   hideLabels?: boolean;
+  /** Keep the equal-side ticks and parallel arrows but omit the length numbers (e.g. while a shape morphs). */
+  hideLengths?: boolean;
   /** Tight viewBox and no text: for small thumbnails. */
   compact?: boolean;
   /** Colour for thumbnails (fill tint + outline). Lesson/Lab figures keep the standard colours. */
@@ -59,6 +61,7 @@ export default function ShapeFigure({
   selectedAngle = null,
   onSelectAngle,
   hideLabels = false,
+  hideLengths = false,
   compact = false,
   accent,
   className = '',
@@ -274,7 +277,12 @@ export default function ShapeFigure({
       {/* Side marks: equal ticks and parallel arrows */}
       {has('sides') && (
         <g pointerEvents="none" stroke="var(--g-side)" fill="none" strokeWidth={0.06} strokeLinecap="round" strokeLinejoin="round">
-          {[0, 1, 2, 3].map((i) => (sideTicks[i] ? <path key={`t${i}`} d={tickPath(q[i], q[next(i)], sideTicks[i])} /> : null))}
+          {[0, 1, 2, 3].map((i) => {
+            if (!sideTicks[i]) return null;
+            // A side that also has a parallel arrow: move the ticks off the arrow so both stay visible.
+            const arrowed = isParallel(sv[i], sv[(i + 2) % 4]);
+            return <path key={`t${i}`} d={tickPath(q[i], q[next(i)], sideTicks[i], undefined, undefined, arrowed ? -0.55 : 0)} />;
+          })}
           {(() => {
             const arrows: string[] = [];
             let count = 0;
@@ -342,6 +350,7 @@ export default function ShapeFigure({
       {/* Side lengths */}
       {has('sides') &&
         showText &&
+        !hideLengths &&
         [0, 1, 2, 3].map((i) => {
           const p = outsideLabel(q, q[i], q[next(i)], 0.6);
           return (

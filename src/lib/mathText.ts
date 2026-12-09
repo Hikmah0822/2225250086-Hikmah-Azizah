@@ -22,8 +22,10 @@ const OPERAND = String.raw`\([^()]{1,60}\)|${NUM}|${VAR}`;
 // Not inside a longer token on either side (so "Rp9.000/buah" or "lantai/Luas" never match).
 // A word formula in brackets, "(Luas lantai / Luas keramik)", is also written stacked.
 const WORDS = String.raw`[A-Za-z][A-Za-z ]{0,38}[A-Za-z]`;
+// A measurement with a unit over another, "240 m² / 7 m²", is stacked too.
+const MEASURE = String.raw`(?:${NUM})\s?(?:mm|cm|km|m)[²³]?`;
 const FRACTION = new RegExp(
-  String.raw`\((${WORDS})\s+/\s+(${WORDS})\)|(?<![\w.,²³])(${OPERAND})\s*/\s*(${OPERAND})(?![\w²³])|([½⅓⅔¼¾])`,
+  String.raw`\((${WORDS})\s+/\s+(${WORDS})\)|(?<![\w.,²³])(${OPERAND})\s*/\s*(${OPERAND})(?![\w²³])|([½⅓⅔¼¾])|(?<![\w.,])(${MEASURE})\s*/\s*(${MEASURE})(?![\w²³])`,
   'g',
 );
 // "…/buah", "…/m²": a unit rate, read as "per".
@@ -43,6 +45,8 @@ export function splitMath(input: string): MathPart[] {
     if (m[5]) {
       const [num, den] = VULGAR[m[5]];
       parts.push({ kind: 'frac', num, den });
+    } else if (m[6]) {
+      parts.push({ kind: 'frac', num: m[6], den: m[7] });
     } else if (m[1]) {
       parts.push({ kind: 'frac', num: m[1].trim(), den: m[2].trim() });
     } else {

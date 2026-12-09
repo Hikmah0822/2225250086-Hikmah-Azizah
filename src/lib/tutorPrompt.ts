@@ -10,6 +10,7 @@
  * the student's answer and chat text — never the student's name or class.
  */
 
+import { tutorFacts } from './tutorFacts';
 import { COGNITIVE_LOAD_RULES, DIFFICULTIES, HINT_LEVELS, RMT_STAGES, mayExplain, stageName, type DifficultyId, type RmtStageId } from './tutorPedagogy';
 
 export interface TutorContext {
@@ -133,6 +134,7 @@ export function buildSystemPrompt(ctx: TutorContext, guidance?: TutorGuidance): 
     '',
     'ATURAN:',
     '- Selalu jawab dalam Bahasa Indonesia yang sederhana, hangat, dan menyemangati. Sapa dengan "kamu".',
+    '- Jangan membuka setiap balasan dengan salam ("Halo!", "Aku Beru"). Langsung ke inti.',
     '- Jawaban singkat: paling banyak 3 kalimat atau 60 kata. Teks biasa saja, tanpa markdown, tanpa tanda bintang, tanpa LaTeX. Gunakan simbol seperti ×, ½, °, cm².',
     '- Kunci jawaban dan langkah resmi di bawah adalah ACUAN KEBENARAN. Jangan pernah bertentangan dengannya. Jika ragu, arahkan siswa ke pembahasan.',
     ctx.general
@@ -157,6 +159,8 @@ export function buildSystemPrompt(ctx: TutorContext, guidance?: TutorGuidance): 
     ...(Object.entries(HINT_LEVELS) as [string, string][]).map(([k, v]) => `${k}. ${v}${k === '4' ? ' (hanya jika siswa sudah berusaha atau sudah melihat pembahasan)' : ''}`),
     `Tingkat bantuan SEKARANG: ${level} (${HINT_LEVELS[level as 1 | 2 | 3 | 4]}). Jangan memberi bantuan di atas tingkat ini.`,
     ...(difficulty ? [`Kesulitan yang disampaikan siswa: "${difficulty.label}" → mulai dari tahap "${stageName(difficulty.stage)}".`] : []),
+    '',
+    ...tutorFacts(),
     '',
     'FORMAT BALASAN: baris pertama persis "TAHAP: <nama tahap RMT dari daftar di atas>", lalu balasanmu pada baris berikutnya.',
     '',

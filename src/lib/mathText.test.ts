@@ -30,6 +30,15 @@ describe('splitMath', () => {
     expect(splitMath('biaya Rp12.000/m²')).toEqual([{ kind: 'text', text: 'biaya Rp12.000 per m²' }]);
   });
 
+  it('stacks a measurement over a measurement, "240 m² / 7 m²"', () => {
+    expect(splitMath('Jumlah mobil = 240 m² / 7 m² = 34,29')).toEqual([
+      { kind: 'text', text: 'Jumlah mobil = ' },
+      { kind: 'frac', num: '240 m²', den: '7 m²' },
+      { kind: 'text', text: ' = 34,29' },
+    ]);
+    expect(splitMath('6 m / 0,5 m = 12')[0]).toEqual({ kind: 'frac', num: '6 m', den: '0,5 m' });
+  });
+
   it('keeps thousands separators inside a fraction', () => {
     expect(splitMath('1.350.000/150 = 9.000')).toEqual([
       { kind: 'frac', num: '1.350.000', den: '150' },

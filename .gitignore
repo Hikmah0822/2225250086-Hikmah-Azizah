@@ -21,3 +21,20 @@ SegiempatKu.apk
 .netlify
 .env
 .env.*
+
+# Learning video render output (frames, audio) and the final MP4
+tools/video/out
+*.mp4
+Contoh Suara Video/
+tools/video/rekaman/*
+!tools/video/rekaman/BACA-SAYA.txt
+tools/video/elevenlabs-key.txt
+Naskah ElevenLabs - *.txt
+
+# Local only: student work and assignment documents (privacy), Python cache
+*.docx
+*.pdf
+Bagian 09/
+Naskah *.txt
+__pycache__/
+tsconfig.tsbuildinfo
